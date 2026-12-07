@@ -12,6 +12,13 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # Microsoft.Data.SqlClient 8 requires .NET 10 at runtime: its netstandard2.0 assets throw
+      # PlatformNotSupportedException on .NET 8 and 9. Stay on 7.x until the supported target
+      # frameworks move to .NET 10.
+      - dependency-name: "Microsoft.Data.SqlClient*"
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: github-actions
     directory: /
